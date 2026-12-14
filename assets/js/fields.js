@@ -442,6 +442,10 @@ window.Fields = (function () {
         field.itemFields.forEach(function (sub) {
           var subId = "f_" + safeId(field.id) + "_" + idx + "_" + sub.id;
           var control;
+          if (sub.type === "subrows") {
+            item.appendChild(subRows(sub, subId, row, idx));
+            return;
+          }
           if (sub.type === "textarea") {
             control = el("textarea", { class: "textarea", id: subId, rows: "3" });
             control.value = row[sub.id] || "";
@@ -480,9 +484,12 @@ window.Fields = (function () {
             });
           }
 
+          // requiredUnless: ilgili alan doluysa (ör. alt ölçüt girilmişse) zorunlu değildir
+          var needed = sub.required &&
+            !(sub.requiredUnless && V.isEmpty && !V.isEmpty(row[sub.requiredUnless]));
           var lbl = el("label", { class: "field__label", for: subId }, [
             document.createTextNode(pick(sub.label)),
-            sub.required ? el("span", { class: "field__required", text: "*" }) : null,
+            needed ? el("span", { class: "field__required", text: "*" }) : null,
           ]);
           item.appendChild(el("div", { class: "field field--inline" }, [lbl, control]));
         });
@@ -498,6 +505,92 @@ window.Fields = (function () {
         });
         list.appendChild(item);
       });
+    }
+
+    /**
+     * Satır içinde iç içe liste — ör. bir ana ölçütün alt ölçütleri.
+     * Değer satırın kendi alanında dizi olarak tutulur: row[sub.id] = [{…}].
+     */
+    function subRows(sub, baseId, row, idx) {
+      var box = el("div", { class: "subrows" });
+      var kids = Array.isArray(row[sub.id]) ? row[sub.id] : [];
+
+      function save(nextKids, redraw) {
+        var next = rows().slice();
+        next[idx] = Object.assign({}, next[idx]);
+        if (nextKids.length) next[idx][sub.id] = nextKids;
+        else delete next[idx][sub.id];
+        persist(next);
+        if (redraw) render();
+      }
+
+      box.appendChild(el("p", { class: "subrows__title", text: pick(sub.label) }));
+
+      kids.forEach(function (kid, k) {
+        var card = el("div", { class: "subrows__item" });
+        var del = el("button", {
+          type: "button",
+          class: "btn btn--ghost btn--icon repeater__remove",
+          "aria-label": t("a11y.remove"),
+          title: t("repeater.remove"),
+        }, [icon("trash", "btn__icon")]);
+        del.addEventListener("click", function () {
+          var nk = kids.slice();
+          nk.splice(k, 1);
+          save(nk, true);
+        });
+        card.appendChild(
+          el("div", { class: "repeater__item-head" }, [
+            el("span", { class: "repeater__item-index", text: (pick(sub.itemLabel) || t("repeater.item")) + " " + (k + 1) }),
+            del,
+          ])
+        );
+
+        sub.itemFields.forEach(function (kf) {
+          var kid_id = baseId + "_" + k + "_" + kf.id;
+          var c = kf.type === "textarea"
+            ? el("textarea", { class: "textarea", id: kid_id, rows: "3" })
+            : el("input", {
+                class: "input", type: "text", id: kid_id,
+                value: kid[kf.id] || "",
+                placeholder: kf.placeholder ? pick(kf.placeholder) : null,
+              });
+          if (kf.type === "textarea") c.value = kid[kf.id] || "";
+          c.addEventListener("input", function () {
+            var cur = rows()[idx] || {};
+            var nk = (Array.isArray(cur[sub.id]) ? cur[sub.id] : []).slice();
+            nk[k] = Object.assign({}, nk[k]);
+            nk[k][kf.id] = c.value;
+            save(nk, false);
+          });
+          card.appendChild(el("div", { class: "field field--inline" }, [
+            el("label", { class: "field__label", for: kid_id }, [
+              document.createTextNode(pick(kf.label)),
+              kf.required ? el("span", { class: "field__required", text: "*" }) : null,
+            ]),
+            c,
+          ]));
+        });
+        box.appendChild(card);
+      });
+
+      var addKid = el("button", { type: "button", class: "btn btn--ghost btn--sm subrows__add" }, [
+        icon("plus", "btn__icon"),
+        document.createTextNode(pick(sub.addLabel) || t("repeater.add")),
+      ]);
+      addKid.addEventListener("click", function () {
+        var cur = rows()[idx] || {};
+        var nk = (Array.isArray(cur[sub.id]) ? cur[sub.id] : []).slice();
+        // Alt ölçüt numarası ana ölçüt numarasından önerilir (ör. 2 → 2.1)
+        var parent = String(cur.code || "").trim();
+        nk.push(parent ? { code: parent + "." + (nk.length + 1) } : {});
+        save(nk, true);
+        var focusId = baseId + "_" + (nk.length - 1) + "_title";
+        var f = document.getElementById(focusId);
+        if (f) f.focus();
+      });
+      box.appendChild(addKid);
+      return box;
     }
 
     var add = el("button", { type: "button", class: "btn btn--secondary btn--sm" }, [
@@ -1714,7 +1807,12 @@ window.Fields = (function () {
         mapped.forEach(function (row) {
           chips.appendChild(
             el("span", { class: "chip" }, [
-              document.createTextNode((row.code ? row.code + ". " : "") + (row.title || "—")),
+              document.createTextNode(
+                (row.code ? row.code + ". " : "") + (row.title || "—") +
+                (Array.isArray(row.subs) && row.subs.length
+                  ? " (" + row.subs.length + " " + (window.I18N.lang === "tr" ? "alt ölçüt" : "sub-criteria") + ")"
+                  : "")
+              ),
             ])
           );
         });

@@ -84,6 +84,33 @@ window.Validate = (function () {
     return false;
   }
 
+  /**
+   * Tekrarlanabilir listenin bir satırını doğrular. "subrows" türündeki
+   * iç içe listeler (ör. alt ölçütler) her alt satır için yeniden denetlenir.
+   * requiredUnless: adı verilen alan doluysa bu alan zorunlu değildir.
+   */
+  function checkRow(itemFields, row) {
+    row = row || {};
+    for (var f = 0; f < itemFields.length; f++) {
+      var sub = itemFields[f];
+      var val = row[sub.id];
+      if (sub.type === "subrows") {
+        var kids = Array.isArray(val) ? val : [];
+        for (var k = 0; k < kids.length; k++) {
+          var kidErr = checkRow(sub.itemFields, kids[k]);
+          if (kidErr) return kidErr;
+        }
+        continue;
+      }
+      var needed = sub.required && !(sub.requiredUnless && !isEmpty(row[sub.requiredUnless]));
+      if (needed && isEmpty(val)) return t("validate.required");
+      if (sub.minLength && !isEmpty(val) && String(val).trim().length < sub.minLength) {
+        return t("validate.minLength", { n: sub.minLength });
+      }
+    }
+    return null;
+  }
+
   /* ------------------------------------------------------------------
      Tek alan doğrulama / validate a single field
      Dönüş: null (geçerli) veya hata mesajı
@@ -111,15 +138,8 @@ window.Validate = (function () {
       var min = field.minItems || (field.required ? 1 : 0);
       if (rows.length < min) return t("validate.minItems", { n: min });
       for (var r = 0; r < rows.length; r++) {
-        for (var f = 0; f < field.itemFields.length; f++) {
-          var sub = field.itemFields[f];
-          if (sub.required && isEmpty(rows[r][sub.id])) {
-            return t("validate.required");
-          }
-          if (sub.minLength && rows[r][sub.id] && String(rows[r][sub.id]).trim().length < sub.minLength) {
-            return t("validate.minLength", { n: sub.minLength });
-          }
-        }
+        var rowErr = checkRow(field.itemFields, rows[r]);
+        if (rowErr) return rowErr;
         /* Satır düzeyinde "en az biri" kuralı — ör. her doküman ya
            dosya olarak ya da bağlantı olarak verilmelidir. */
         if (field.rowRequireOneOf) {

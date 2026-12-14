@@ -1352,6 +1352,34 @@ legend {
   margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1) calc(var(--space-1) * -1) 0;
 }
 
+/* İç içe liste — ör. ana ölçüt içindeki alt ölçütler */
+.subrows {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-border-strong);
+}
+
+.subrows__title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-subtle);
+}
+
+.subrows__item {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.subrows__add {
+  justify-self: start;
+}
+
 .repeater__empty {
   padding: var(--space-6);
   text-align: center;
@@ -7617,6 +7645,33 @@ window.Validate = (function () {
     return false;
   }
 
+  /**
+   * Tekrarlanabilir listenin bir satırını doğrular. "subrows" türündeki
+   * iç içe listeler (ör. alt ölçütler) her alt satır için yeniden denetlenir.
+   * requiredUnless: adı verilen alan doluysa bu alan zorunlu değildir.
+   */
+  function checkRow(itemFields, row) {
+    row = row || {};
+    for (var f = 0; f < itemFields.length; f++) {
+      var sub = itemFields[f];
+      var val = row[sub.id];
+      if (sub.type === "subrows") {
+        var kids = Array.isArray(val) ? val : [];
+        for (var k = 0; k < kids.length; k++) {
+          var kidErr = checkRow(sub.itemFields, kids[k]);
+          if (kidErr) return kidErr;
+        }
+        continue;
+      }
+      var needed = sub.required && !(sub.requiredUnless && !isEmpty(row[sub.requiredUnless]));
+      if (needed && isEmpty(val)) return t("validate.required");
+      if (sub.minLength && !isEmpty(val) && String(val).trim().length < sub.minLength) {
+        return t("validate.minLength", { n: sub.minLength });
+      }
+    }
+    return null;
+  }
+
   /* ------------------------------------------------------------------
      Tek alan doğrulama / validate a single field
      Dönüş: null (geçerli) veya hata mesajı
@@ -7644,15 +7699,8 @@ window.Validate = (function () {
       var min = field.minItems || (field.required ? 1 : 0);
       if (rows.length < min) return t("validate.minItems", { n: min });
       for (var r = 0; r < rows.length; r++) {
-        for (var f = 0; f < field.itemFields.length; f++) {
-          var sub = field.itemFields[f];
-          if (sub.required && isEmpty(rows[r][sub.id])) {
-            return t("validate.required");
-          }
-          if (sub.minLength && rows[r][sub.id] && String(rows[r][sub.id]).trim().length < sub.minLength) {
-            return t("validate.minLength", { n: sub.minLength });
-          }
-        }
+        var rowErr = checkRow(field.itemFields, rows[r]);
+        if (rowErr) return rowErr;
         /* Satır düzeyinde "en az biri" kuralı — ör. her doküman ya
            dosya olarak ya da bağlantı olarak verilmelidir. */
         if (field.rowRequireOneOf) {
@@ -8735,12 +8783,18 @@ window.SCHEMA = (function () {
             {
               type: "repeater", id: "criteria.general", required: true, minItems: 1,
               label: { tr: "Genel ölçütler", en: "General criteria" },
-              hint: { tr: "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz.", en: "Add each general criterion as a separate entry." },
+              hint: {
+                tr:
+                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır.",
+                en:
+                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional.",
+              },
               addLabel: { tr: "Genel ölçüt ekle", en: "Add general criterion" },
               itemFields: [
                 { type: "text", id: "code", required: true, label: { tr: "Ölçüt no", en: "Criterion no." }, placeholder: { tr: "ör. 1", en: "e.g. 1" } },
                 { type: "text", id: "title", required: true, label: { tr: "Ölçüt başlığı", en: "Criterion title" }, placeholder: { tr: "ör. Öğrenciler", en: "e.g. Students" } },
-                { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
+                /* Alt ölçüt girilmişse ana ölçüt yalnızca başlık olabilir */
+                { type: "textarea", id: "desc", required: true, requiredUnless: "subs", minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
                 {
                   type: "select", id: "esgLink", required: true,
                   label: {
@@ -8748,6 +8802,18 @@ window.SCHEMA = (function () {
                     en: "Related YÖKAK Programme Accreditation Criterion (ESG 1)",
                   },
                   options: window.YOKAK_CRITERIA.options(),
+                },
+                {
+                  /* İsteğe bağlı alt ölçütler; ana ölçütün ESG 1 eşlemesini devralır */
+                  type: "subrows", id: "subs",
+                  label: { tr: "Alt ölçütler (isteğe bağlı)", en: "Sub-criteria (optional)" },
+                  addLabel: { tr: "Alt ölçüt ekle", en: "Add sub-criterion" },
+                  itemLabel: { tr: "Alt ölçüt", en: "Sub-criterion" },
+                  itemFields: [
+                    { type: "text", id: "code", required: true, label: { tr: "Alt ölçüt no", en: "Sub-criterion no." }, placeholder: { tr: "ör. 1.1", en: "e.g. 1.1" } },
+                    { type: "text", id: "title", required: true, label: { tr: "Alt ölçüt başlığı", en: "Sub-criterion title" } },
+                    { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Alt ölçüt tanımı", en: "Sub-criterion description" } },
+                  ],
                 },
               ],
             },
@@ -9485,6 +9551,10 @@ window.Fields = (function () {
         field.itemFields.forEach(function (sub) {
           var subId = "f_" + safeId(field.id) + "_" + idx + "_" + sub.id;
           var control;
+          if (sub.type === "subrows") {
+            item.appendChild(subRows(sub, subId, row, idx));
+            return;
+          }
           if (sub.type === "textarea") {
             control = el("textarea", { class: "textarea", id: subId, rows: "3" });
             control.value = row[sub.id] || "";
@@ -9523,9 +9593,12 @@ window.Fields = (function () {
             });
           }
 
+          // requiredUnless: ilgili alan doluysa (ör. alt ölçüt girilmişse) zorunlu değildir
+          var needed = sub.required &&
+            !(sub.requiredUnless && V.isEmpty && !V.isEmpty(row[sub.requiredUnless]));
           var lbl = el("label", { class: "field__label", for: subId }, [
             document.createTextNode(pick(sub.label)),
-            sub.required ? el("span", { class: "field__required", text: "*" }) : null,
+            needed ? el("span", { class: "field__required", text: "*" }) : null,
           ]);
           item.appendChild(el("div", { class: "field field--inline" }, [lbl, control]));
         });
@@ -9541,6 +9614,92 @@ window.Fields = (function () {
         });
         list.appendChild(item);
       });
+    }
+
+    /**
+     * Satır içinde iç içe liste — ör. bir ana ölçütün alt ölçütleri.
+     * Değer satırın kendi alanında dizi olarak tutulur: row[sub.id] = [{…}].
+     */
+    function subRows(sub, baseId, row, idx) {
+      var box = el("div", { class: "subrows" });
+      var kids = Array.isArray(row[sub.id]) ? row[sub.id] : [];
+
+      function save(nextKids, redraw) {
+        var next = rows().slice();
+        next[idx] = Object.assign({}, next[idx]);
+        if (nextKids.length) next[idx][sub.id] = nextKids;
+        else delete next[idx][sub.id];
+        persist(next);
+        if (redraw) render();
+      }
+
+      box.appendChild(el("p", { class: "subrows__title", text: pick(sub.label) }));
+
+      kids.forEach(function (kid, k) {
+        var card = el("div", { class: "subrows__item" });
+        var del = el("button", {
+          type: "button",
+          class: "btn btn--ghost btn--icon repeater__remove",
+          "aria-label": t("a11y.remove"),
+          title: t("repeater.remove"),
+        }, [icon("trash", "btn__icon")]);
+        del.addEventListener("click", function () {
+          var nk = kids.slice();
+          nk.splice(k, 1);
+          save(nk, true);
+        });
+        card.appendChild(
+          el("div", { class: "repeater__item-head" }, [
+            el("span", { class: "repeater__item-index", text: (pick(sub.itemLabel) || t("repeater.item")) + " " + (k + 1) }),
+            del,
+          ])
+        );
+
+        sub.itemFields.forEach(function (kf) {
+          var kid_id = baseId + "_" + k + "_" + kf.id;
+          var c = kf.type === "textarea"
+            ? el("textarea", { class: "textarea", id: kid_id, rows: "3" })
+            : el("input", {
+                class: "input", type: "text", id: kid_id,
+                value: kid[kf.id] || "",
+                placeholder: kf.placeholder ? pick(kf.placeholder) : null,
+              });
+          if (kf.type === "textarea") c.value = kid[kf.id] || "";
+          c.addEventListener("input", function () {
+            var cur = rows()[idx] || {};
+            var nk = (Array.isArray(cur[sub.id]) ? cur[sub.id] : []).slice();
+            nk[k] = Object.assign({}, nk[k]);
+            nk[k][kf.id] = c.value;
+            save(nk, false);
+          });
+          card.appendChild(el("div", { class: "field field--inline" }, [
+            el("label", { class: "field__label", for: kid_id }, [
+              document.createTextNode(pick(kf.label)),
+              kf.required ? el("span", { class: "field__required", text: "*" }) : null,
+            ]),
+            c,
+          ]));
+        });
+        box.appendChild(card);
+      });
+
+      var addKid = el("button", { type: "button", class: "btn btn--ghost btn--sm subrows__add" }, [
+        icon("plus", "btn__icon"),
+        document.createTextNode(pick(sub.addLabel) || t("repeater.add")),
+      ]);
+      addKid.addEventListener("click", function () {
+        var cur = rows()[idx] || {};
+        var nk = (Array.isArray(cur[sub.id]) ? cur[sub.id] : []).slice();
+        // Alt ölçüt numarası ana ölçüt numarasından önerilir (ör. 2 → 2.1)
+        var parent = String(cur.code || "").trim();
+        nk.push(parent ? { code: parent + "." + (nk.length + 1) } : {});
+        save(nk, true);
+        var focusId = baseId + "_" + (nk.length - 1) + "_title";
+        var f = document.getElementById(focusId);
+        if (f) f.focus();
+      });
+      box.appendChild(addKid);
+      return box;
     }
 
     var add = el("button", { type: "button", class: "btn btn--secondary btn--sm" }, [
@@ -10757,7 +10916,12 @@ window.Fields = (function () {
         mapped.forEach(function (row) {
           chips.appendChild(
             el("span", { class: "chip" }, [
-              document.createTextNode((row.code ? row.code + ". " : "") + (row.title || "—")),
+              document.createTextNode(
+                (row.code ? row.code + ". " : "") + (row.title || "—") +
+                (Array.isArray(row.subs) && row.subs.length
+                  ? " (" + row.subs.length + " " + (window.I18N.lang === "tr" ? "alt ölçüt" : "sub-criteria") + ")"
+                  : "")
+              ),
             ])
           );
         });
@@ -11846,6 +12010,15 @@ window.Fields = (function () {
               .map(function (sf) {
                 if (!row[sf.id]) return null;
                 var shown = row[sf.id];
+                // İç içe liste (ör. alt ölçütler) satır altında sıralanır
+                if (sf.type === "subrows") {
+                  if (!Array.isArray(shown) || !shown.length) return null;
+                  return pick(sf.label) + ": " + shown
+                    .map(function (k) {
+                      return [k.code, k.title].filter(Boolean).join(" ") || "—";
+                    })
+                    .join("; ");
+                }
                 // Yüklenen dosya bir nesnedir; özette adıyla anılır
                 if (sf.type === "file") {
                   return pick(sf.label) + ": " + (shown.name || "");

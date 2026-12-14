@@ -866,12 +866,18 @@ window.SCHEMA = (function () {
             {
               type: "repeater", id: "criteria.general", required: true, minItems: 1,
               label: { tr: "Genel ölçütler", en: "General criteria" },
-              hint: { tr: "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz.", en: "Add each general criterion as a separate entry." },
+              hint: {
+                tr:
+                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır.",
+                en:
+                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional.",
+              },
               addLabel: { tr: "Genel ölçüt ekle", en: "Add general criterion" },
               itemFields: [
                 { type: "text", id: "code", required: true, label: { tr: "Ölçüt no", en: "Criterion no." }, placeholder: { tr: "ör. 1", en: "e.g. 1" } },
                 { type: "text", id: "title", required: true, label: { tr: "Ölçüt başlığı", en: "Criterion title" }, placeholder: { tr: "ör. Öğrenciler", en: "e.g. Students" } },
-                { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
+                /* Alt ölçüt girilmişse ana ölçüt yalnızca başlık olabilir */
+                { type: "textarea", id: "desc", required: true, requiredUnless: "subs", minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
                 {
                   type: "select", id: "esgLink", required: true,
                   label: {
@@ -879,6 +885,18 @@ window.SCHEMA = (function () {
                     en: "Related YÖKAK Programme Accreditation Criterion (ESG 1)",
                   },
                   options: window.YOKAK_CRITERIA.options(),
+                },
+                {
+                  /* İsteğe bağlı alt ölçütler; ana ölçütün ESG 1 eşlemesini devralır */
+                  type: "subrows", id: "subs",
+                  label: { tr: "Alt ölçütler (isteğe bağlı)", en: "Sub-criteria (optional)" },
+                  addLabel: { tr: "Alt ölçüt ekle", en: "Add sub-criterion" },
+                  itemLabel: { tr: "Alt ölçüt", en: "Sub-criterion" },
+                  itemFields: [
+                    { type: "text", id: "code", required: true, label: { tr: "Alt ölçüt no", en: "Sub-criterion no." }, placeholder: { tr: "ör. 1.1", en: "e.g. 1.1" } },
+                    { type: "text", id: "title", required: true, label: { tr: "Alt ölçüt başlığı", en: "Sub-criterion title" } },
+                    { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Alt ölçüt tanımı", en: "Sub-criterion description" } },
+                  ],
                 },
               ],
             },

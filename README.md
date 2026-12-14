@@ -455,7 +455,13 @@ ilişkilendirilir. Ana başlıklar ESG 2027 (Draft 3) Bölüm 1'in 9 standardıy
 birebir örtüşür; `esg1` alanı bu karşılığı taşır ve seçim listesinde etiketin
 sonunda gösterilir (ör. *"3. Öğrenci Merkezli Öğrenme… (ESG 1.3)"*).
 
-Alt ölçütler ve göstergeler bu uygulamanın kapsamı dışındadır.
+YÖKAK'ın kendi alt ölçütleri ve göstergeleri bu uygulamanın kapsamı dışındadır.
+
+Ajansın **kendi** genel ölçütleri ise isteğe bağlı olarak iki düzeyli girilebilir:
+her genel ölçüt kaydı bir **ana ölçüt**tür ve içine **alt ölçütler** eklenebilir
+(`criteria.general[i].subs = [{ code, title, desc }]`). Alt ölçüt eklenmiş bir ana
+ölçüt yalnızca başlık olarak kalabilir; tanımı isteğe bağlı olur. Alt ölçütler
+ana ölçütün YÖKAK/ESG 1 eşlemesini devralır, ayrıca eşlenmez.
 
 Bu eşleştirme "Ölçütlerin ESG 1 uyumu" adımını besler: her ESG 1 standardının
 altında, ajansın o standarda eşlenmiş genel ölçütleri otomatik olarak listelenir.
