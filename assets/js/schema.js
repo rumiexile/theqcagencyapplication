@@ -866,24 +866,61 @@ window.SCHEMA = (function () {
             {
               type: "repeater", id: "criteria.general", required: true, minItems: 1,
               label: { tr: "Genel ölçütler", en: "General criteria" },
-              hint: { tr: "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz.", en: "Add each general criterion as a separate entry." },
+              hint: {
+                tr:
+                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır. Alt ölçütü olmayan her ana ölçüt ve her alt ölçüt, en az bir YÖKAK Program Akreditasyonu Ölçütüyle eşlenmelidir.",
+                en:
+                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional. Every main criterion without sub-criteria, and every sub-criterion, must be mapped to at least one YÖKAK Programme Accreditation Criterion.",
+              },
               addLabel: { tr: "Genel ölçüt ekle", en: "Add general criterion" },
               itemFields: [
                 { type: "text", id: "code", required: true, label: { tr: "Ölçüt no", en: "Criterion no." }, placeholder: { tr: "ör. 1", en: "e.g. 1" } },
                 { type: "text", id: "title", required: true, label: { tr: "Ölçüt başlığı", en: "Criterion title" }, placeholder: { tr: "ör. Öğrenciler", en: "e.g. Students" } },
-                { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
+                /* Alt ölçüt girilmişse ana ölçüt yalnızca başlık olabilir */
+                { type: "textarea", id: "desc", required: true, requiredUnless: "subs", minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
                 {
-                  type: "select", id: "esgLink", required: true,
+                  /* Alt ölçüt girilmemişse eşleme ana ölçüt üzerinden yapılır;
+                     alt ölçüt varsa her alt ölçüt kendi eşlemesini taşır. */
+                  type: "yokak-subs", id: "yokakSubs", required: true, requiredUnless: "subs", hideWhen: "subs",
                   label: {
-                    tr: "İlişkili YÖKAK Program Akreditasyon Ölçütü (ESG 1)",
-                    en: "Related YÖKAK Programme Accreditation Criterion (ESG 1)",
+                    tr: "Karşıladığı YÖKAK Program Akreditasyonu Ölçütleri",
+                    en: "YÖKAK Programme Accreditation Criteria addressed",
                   },
-                  options: window.YOKAK_CRITERIA.options(),
+                },
+                {
+                  /* İsteğe bağlı alt ölçütler; her biri kendi YÖKAK eşlemesini taşır */
+                  type: "subrows", id: "subs",
+                  label: { tr: "Alt ölçütler (isteğe bağlı)", en: "Sub-criteria (optional)" },
+                  addLabel: { tr: "Alt ölçüt ekle", en: "Add sub-criterion" },
+                  itemLabel: { tr: "Alt ölçüt", en: "Sub-criterion" },
+                  itemFields: [
+                    { type: "text", id: "code", required: true, label: { tr: "Alt ölçüt no", en: "Sub-criterion no." }, placeholder: { tr: "ör. 1.1", en: "e.g. 1.1" } },
+                    { type: "text", id: "title", required: true, label: { tr: "Alt ölçüt başlığı", en: "Sub-criterion title" } },
+                    { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Alt ölçüt tanımı", en: "Sub-criterion description" } },
+                    {
+                      type: "yokak-subs", id: "yokakSubs", required: true,
+                      label: { tr: "Karşıladığı YÖKAK Program Akreditasyonu Ölçütleri", en: "YÖKAK Programme Accreditation Criteria addressed" },
+                    },
+                  ],
                 },
               ],
             },
             { type: "url", id: "criteria.generalUrl", label: { tr: "Genel ölçütlerin yayımlandığı adres", en: "URL where the general criteria are published" }, placeholder: { tr: "https://…", en: "https://…" } },
           ],
+        },
+        {
+          /* Yalnızca gösterim: ajans ölçütleri ↔ YÖKAK Program Akreditasyonu Ölçütleri */
+          id: "criteria-mapping",
+          title: { tr: "Eşleme Görünümü", en: "Mapping View" },
+          short: { tr: "Eşleme görünümü", en: "Mapping view" },
+          eyebrow: PART1_LABEL,
+          desc: {
+            tr:
+              "Genel ölçütleriniz ile YÖKAK Program Akreditasyonu Ölçütleri arasındaki eşleme iki yönlü gösterilir. Soldaki bir ölçüte tıklayarak karşıladığı YÖKAK Program Akreditasyonu Ölçütlerini, sağdaki bir YÖKAK ölçütüne tıklayarak onu karşılayan ölçütlerinizi görebilirsiniz. Eşlemeyi değiştirmek için Genel Ölçütler adımına dönünüz.",
+            en:
+              "The mapping between your general criteria and the YÖKAK Programme Accreditation Criteria is shown in both directions. Click a criterion on the left to see the YÖKAK Programme Accreditation Criteria it addresses, or a YÖKAK criterion on the right to see which of your criteria address it. To change the mapping, return to the General Criteria step. The YÖKAK Programme Accreditation Criteria are published in Turkish only.",
+          },
+          fields: [{ type: "criteria-map" }],
         },
         {
           id: "specific-criteria",

@@ -718,6 +718,23 @@
               .map(function (sf) {
                 if (!row[sf.id]) return null;
                 var shown = row[sf.id];
+                // İç içe liste (ör. alt ölçütler) satır altında sıralanır
+                if (sf.type === "subrows") {
+                  if (!Array.isArray(shown) || !shown.length) return null;
+                  return pick(sf.label) + ": " + shown
+                    .map(function (k) {
+                      var head = [k.code, k.title].filter(Boolean).join(" ") || "—";
+                      var ys = Array.isArray(k.yokakSubs) && k.yokakSubs.length
+                        ? " → YÖKAK " + k.yokakSubs.join(", ") : "";
+                      return head + ys;
+                    })
+                    .join("; ");
+                }
+                // YÖKAK alt ölçüt eşlemesi kodlarla özetlenir
+                if (sf.type === "yokak-subs") {
+                  if (!Array.isArray(shown) || !shown.length) return null;
+                  return pick(sf.label) + ": " + shown.join(", ");
+                }
                 // Yüklenen dosya bir nesnedir; özette adıyla anılır
                 if (sf.type === "file") {
                   return pick(sf.label) + ": " + (shown.name || "");
