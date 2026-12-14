@@ -906,9 +906,21 @@ window.SCHEMA = (function () {
               ],
             },
             { type: "url", id: "criteria.generalUrl", label: { tr: "Genel ölçütlerin yayımlandığı adres", en: "URL where the general criteria are published" }, placeholder: { tr: "https://…", en: "https://…" } },
-            /* Yalnızca gösterim: ajans ölçütleri ↔ YÖKAK Program Akreditasyonu Ölçütleri eşleme ekranı */
-            { type: "criteria-map", label: { tr: "Eşleme görünümü", en: "Mapping view" } },
           ],
+        },
+        {
+          /* Yalnızca gösterim: ajans ölçütleri ↔ YÖKAK Program Akreditasyonu Ölçütleri */
+          id: "criteria-mapping",
+          title: { tr: "Eşleme Görünümü", en: "Mapping View" },
+          short: { tr: "Eşleme görünümü", en: "Mapping view" },
+          eyebrow: PART1_LABEL,
+          desc: {
+            tr:
+              "Genel ölçütleriniz ile YÖKAK Program Akreditasyonu Ölçütleri arasındaki eşleme iki yönlü gösterilir. Soldaki bir ölçüte tıklayarak karşıladığı YÖKAK Program Akreditasyonu Ölçütlerini, sağdaki bir YÖKAK ölçütüne tıklayarak onu karşılayan ölçütlerinizi görebilirsiniz. Eşlemeyi değiştirmek için Genel Ölçütler adımına dönünüz.",
+            en:
+              "The mapping between your general criteria and the YÖKAK Programme Accreditation Criteria is shown in both directions. Click a criterion on the left to see the YÖKAK Programme Accreditation Criteria it addresses, or a YÖKAK criterion on the right to see which of your criteria address it. To change the mapping, return to the General Criteria step. The YÖKAK Programme Accreditation Criteria are published in Turkish only.",
+          },
+          fields: [{ type: "criteria-map" }],
         },
         {
           id: "specific-criteria",

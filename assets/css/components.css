@@ -1752,7 +1752,6 @@
 /* --------------------------------------------------------------------------
    Eşleme görünümü / criteria mapping view
    -------------------------------------------------------------------------- */
-.cmap__title { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-lg); }
 .cmap { display: grid; gap: var(--space-4); }
 .cmap__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); }
 .cmap__stat {

@@ -207,7 +207,7 @@ Sekmeler (`tabs`) → adımlar (`steps`) → alanlar (`fields`):
 | 4 | **Öz Değerlendirme** — Giriş, Tarihçe, Faaliyetler | Giriş · **ÖDR'nin hazırlanması** · Ajansın tarihçesi, profili ve faaliyetleri |
 | 5 | **ESG 3** — Kalite Güvencesi Ajansları | 3.1 → 3.6 (her standart bir adım) · *EQAR raporu sunulduysa muaf* |
 | 6 | **ESG 2** — Dış Kalite Güvencesi | 2.1 → 2.7 · *EQAR raporu sunulduysa muaf* |
-| 7 | **ESG 1** — Kapsam ve Ölçütler | Program seçimi · Genel ölçütler · Programa özel ölçütler · **Ölçütlerin ESG 1 uyumu** · Karar sistemi |
+| 7 | **ESG 1** — Kapsam ve Ölçütler | Program seçimi · Genel ölçütler · Eşleme görünümü · Programa özel ölçütler · **Ölçütlerin ESG 1 uyumu** · Karar sistemi |
 | 8 | **Sonuç** — Beyanlar ve Gönderim | **Gelişmeye açık yönlere yönelik faaliyetler** (yalnızca yenileme, en fazla 6000 kelime) · Taahhüt ve beyan · **Mali Beyanlar** (yalnızca yetkilendirme) · Önizleme ve gönderim |
 
 Her ESG adımı şunları ister: standardın resmî metni (okunur) → **ajansın
@@ -466,7 +466,7 @@ seçim). Alt ölçütü olan ana ölçütte eşleme alt ölçütler üzerinden y
 Eski sürümdeki ana ölçüt düzeyindeki tekli ESG eşlemesi (`esgLink`) okunmaya
 devam eder, ancak kayıt yeniden eşlenene kadar adım eksik sayılır.
 
-Genel Ölçütler adımının sonunda **etkileşimli eşleme görünümü** yer alır:
+Genel Ölçütler adımının ardından ayrı bir **Eşleme Görünümü** adımı gelir:
 solda ajansın ölçütleri, sağda YÖKAK Program Akreditasyonu Ölçütleri; aralarında bağlantı
 çizgileri. Bir öğeye tıklanınca karşı taraftaki bağlantıları vurgulanır ve
 ayrıntısı listelenir; "Yalnızca boşluklar" süzgeci eşlenmemiş ölçütleri ve

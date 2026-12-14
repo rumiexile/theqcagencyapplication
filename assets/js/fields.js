@@ -2119,11 +2119,8 @@ window.Fields = (function () {
     });
 
     render();
-    return wrap(field, el("div", {}, [
-      el("h3", { class: "cmap__title", text: pick(field.label) }),
-      el("p", { class: "field__hint", text: t("cmap.intro") }),
-      holder,
-    ]), { noLabel: true });
+    // Kendi adımında durur; başlık ve açıklama adımdan gelir
+    return wrap(field, holder, { noLabel: true });
   }
 
   /* ------------------------------------------------------------------
