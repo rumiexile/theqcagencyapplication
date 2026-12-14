@@ -450,23 +450,33 @@ birlikte çalışır.
 
 ### YÖKAK Program Akreditasyon Ölçütleri
 `assets/data/yokak-criteria.js`, YÖKAK Program Akreditasyon Ölçütleri'nin
-**9 ana başlığını** tutar. Genel ölçüt girişinde her ölçüt bunlardan biriyle
-ilişkilendirilir. Ana başlıklar ESG 2027 (Draft 3) Bölüm 1'in 9 standardıyla
-birebir örtüşür; `esg1` alanı bu karşılığı taşır ve seçim listesinde etiketin
-sonunda gösterilir (ör. *"3. Öğrenci Merkezli Öğrenme… (ESG 1.3)"*).
+**9 ana ölçütünü** ve bunların altındaki **57 alt ölçütü** tutar
+(`program_ulusal_ölçütler.xlsx`). Ana ölçütler ESG 2027 (Draft 3) Bölüm 1'in
+9 standardıyla birebir örtüşür; `esg1` alanı bu karşılığı taşır. Alt ölçüt
+metinleri yalnızca Türkçe yayımlandığından İngilizce arayüzde de Türkçe gösterilir.
 
-YÖKAK'ın kendi alt ölçütleri ve göstergeleri bu uygulamanın kapsamı dışındadır.
+Ajansın **kendi** genel ölçütleri iki düzeyli girilebilir: her kayıt bir
+**ana ölçüt**tür ve içine isteğe bağlı **alt ölçütler** eklenebilir
+(`criteria.general[i].subs = [{ code, title, desc, yokakSubs }]`). Alt ölçüt
+eklenmiş ana ölçüt yalnızca başlık olarak kalabilir; tanımı isteğe bağlı olur.
 
-Ajansın **kendi** genel ölçütleri ise isteğe bağlı olarak iki düzeyli girilebilir:
-her genel ölçüt kaydı bir **ana ölçüt**tür ve içine **alt ölçütler** eklenebilir
-(`criteria.general[i].subs = [{ code, title, desc }]`). Alt ölçüt eklenmiş bir ana
-ölçüt yalnızca başlık olarak kalabilir; tanımı isteğe bağlı olur. Alt ölçütler
-ana ölçütün YÖKAK/ESG 1 eşlemesini devralır, ayrıca eşlenmez.
+**Eşleme kuralı:** alt ölçütü olmayan her ana ölçüt ve her alt ölçüt **en az
+bir YÖKAK alt ölçütüyle** eşlenmelidir (`yokakSubs: ["2.1", "8.2"]`, çoklu
+seçim). Alt ölçütü olan ana ölçütte eşleme alt ölçütler üzerinden yapılır.
+Eski sürümdeki ana ölçüt düzeyindeki tekli ESG eşlemesi (`esgLink`) okunmaya
+devam eder, ancak kayıt yeniden eşlenene kadar adım eksik sayılır.
 
-Bu eşleştirme "Ölçütlerin ESG 1 uyumu" adımını besler: her ESG 1 standardının
-altında, ajansın o standarda eşlenmiş genel ölçütleri otomatik olarak listelenir.
-Hiçbir ölçütün eşlenmediği standartlar uyarıyla işaretlenir — ESG 2.1'in
-beklediği bütüncül kapsamanın boşluklarını görünür kılar.
+Genel Ölçütler adımının sonunda **etkileşimli eşleme görünümü** yer alır:
+solda ajansın ölçütleri, sağda YÖKAK alt ölçütleri; aralarında bağlantı
+çizgileri. Bir öğeye tıklanınca karşı taraftaki bağlantıları vurgulanır ve
+ayrıntısı listelenir; "Yalnızca boşluklar" süzgeci eşlenmemiş ölçütleri ve
+kapsanmayan YÖKAK alt ölçütlerini gösterir.
+
+Bu eşleme "Ölçütlerin ESG 1 uyumu" adımını da besler: seçilen YÖKAK alt
+ölçütlerinin ana ölçütü üzerinden her ESG 1 standardının altında, ajansın o
+standarda eşlenmiş genel ölçütleri otomatik olarak listelenir. Hiçbir ölçütün
+eşlenmediği standartlar uyarıyla işaretlenir — ESG 2.1'in beklediği bütüncül
+kapsamanın boşluklarını görünür kılar.
 
 > **Veri kaynağı:** `program_akred_ölçütleri_Geri_Bildirim.xlsx`,
 > "Değerlendirme Ölçütleri" sayfası, "Ana ölçüt" sütunu.

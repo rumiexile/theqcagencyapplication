@@ -868,9 +868,9 @@ window.SCHEMA = (function () {
               label: { tr: "Genel ölçütler", en: "General criteria" },
               hint: {
                 tr:
-                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır.",
+                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır. Alt ölçütü olmayan her ana ölçüt ve her alt ölçüt, en az bir YÖKAK program akreditasyon alt ölçütüyle eşlenmelidir.",
                 en:
-                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional.",
+                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional. Every main criterion without sub-criteria, and every sub-criterion, must be mapped to at least one YÖKAK programme accreditation sub-criterion.",
               },
               addLabel: { tr: "Genel ölçüt ekle", en: "Add general criterion" },
               itemFields: [
@@ -879,15 +879,16 @@ window.SCHEMA = (function () {
                 /* Alt ölçüt girilmişse ana ölçüt yalnızca başlık olabilir */
                 { type: "textarea", id: "desc", required: true, requiredUnless: "subs", minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
                 {
-                  type: "select", id: "esgLink", required: true,
+                  /* Alt ölçüt girilmemişse eşleme ana ölçüt üzerinden yapılır;
+                     alt ölçüt varsa her alt ölçüt kendi eşlemesini taşır. */
+                  type: "yokak-subs", id: "yokakSubs", required: true, requiredUnless: "subs", hideWhen: "subs",
                   label: {
-                    tr: "İlişkili YÖKAK Program Akreditasyon Ölçütü (ESG 1)",
-                    en: "Related YÖKAK Programme Accreditation Criterion (ESG 1)",
+                    tr: "Karşıladığı YÖKAK program akreditasyon alt ölçütleri",
+                    en: "YÖKAK programme accreditation sub-criteria addressed",
                   },
-                  options: window.YOKAK_CRITERIA.options(),
                 },
                 {
-                  /* İsteğe bağlı alt ölçütler; ana ölçütün ESG 1 eşlemesini devralır */
+                  /* İsteğe bağlı alt ölçütler; her biri kendi YÖKAK eşlemesini taşır */
                   type: "subrows", id: "subs",
                   label: { tr: "Alt ölçütler (isteğe bağlı)", en: "Sub-criteria (optional)" },
                   addLabel: { tr: "Alt ölçüt ekle", en: "Add sub-criterion" },
@@ -896,11 +897,17 @@ window.SCHEMA = (function () {
                     { type: "text", id: "code", required: true, label: { tr: "Alt ölçüt no", en: "Sub-criterion no." }, placeholder: { tr: "ör. 1.1", en: "e.g. 1.1" } },
                     { type: "text", id: "title", required: true, label: { tr: "Alt ölçüt başlığı", en: "Sub-criterion title" } },
                     { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Alt ölçüt tanımı", en: "Sub-criterion description" } },
+                    {
+                      type: "yokak-subs", id: "yokakSubs", required: true,
+                      label: { tr: "Karşıladığı YÖKAK alt ölçütleri", en: "YÖKAK sub-criteria addressed" },
+                    },
                   ],
                 },
               ],
             },
             { type: "url", id: "criteria.generalUrl", label: { tr: "Genel ölçütlerin yayımlandığı adres", en: "URL where the general criteria are published" }, placeholder: { tr: "https://…", en: "https://…" } },
+            /* Yalnızca gösterim: ajans ölçütleri ↔ YÖKAK alt ölçütleri eşleme ekranı */
+            { type: "criteria-map", label: { tr: "Eşleme görünümü", en: "Mapping view" } },
           ],
         },
         {

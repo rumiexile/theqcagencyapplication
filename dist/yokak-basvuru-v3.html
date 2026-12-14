@@ -2259,6 +2259,126 @@ legend {
   font-size: var(--text-xs);
 }
 
+/* --------------------------------------------------------------------------
+   YÖKAK alt ölçüt seçici / sub-criteria picker
+   -------------------------------------------------------------------------- */
+.ysp { display: grid; gap: var(--space-2); }
+.ysp__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ysp__none { margin: 0; font-size: var(--text-sm); color: var(--color-text-subtle); }
+.ysp__chip {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  max-width: 100%; padding: 2px 4px 2px var(--space-3);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-subtle);
+  font-size: var(--text-sm);
+}
+.ysp__chip b { flex: none; }
+.ysp__chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch; color: var(--color-text-muted); }
+.ysp__x {
+  flex: none; display: grid; place-items: center;
+  width: 28px; height: 28px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+}
+.ysp__x:hover { background: var(--color-surface); }
+.ysp__x-icon { width: 14px; height: 14px; }
+.ysp__toggle { justify-self: start; }
+.ysp__panel {
+  display: grid; gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.ysp__list { max-height: 340px; overflow-y: auto; display: grid; gap: var(--space-3); overscroll-behavior: contain; }
+.ysp__group { margin: 0; padding: 0; border: 0; display: grid; gap: 2px; }
+.ysp__legend { padding: 0 0 var(--space-1); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--color-text-subtle); }
+.ysp__opt {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; gap: var(--space-2);
+  padding: 6px var(--space-2); border-radius: var(--radius-sm);
+  font-size: var(--text-sm); line-height: 1.4; cursor: pointer;
+}
+.ysp__opt:hover { background: var(--color-surface-sunken); }
+.ysp__opt input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--color-accent); }
+
+/* --------------------------------------------------------------------------
+   Eşleme görünümü / criteria mapping view
+   -------------------------------------------------------------------------- */
+.cmap__title { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-lg); }
+.cmap { display: grid; gap: var(--space-4); }
+.cmap__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); }
+.cmap__stat {
+  display: grid; gap: 2px; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+.cmap__stat--warn { border-color: var(--color-warning); background: var(--color-warning-bg); }
+.cmap__stat-n { font-size: var(--text-2xl); font-weight: var(--weight-bold); line-height: 1.1; }
+.cmap__stat-n small { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text-subtle); }
+.cmap__stat-l { font-size: var(--text-sm); color: var(--color-text-muted); }
+.cmap__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.cmap__hint { font-size: var(--text-sm); color: var(--color-text-subtle); }
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--radius-md); background: var(--color-surface-sunken); border: 1px solid var(--color-border); }
+.seg__btn {
+  min-height: 36px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer;
+}
+.seg__btn[aria-pressed="true"] { background: var(--color-surface); color: var(--color-text); font-weight: var(--weight-semibold); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+.cmap__board {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.25fr); align-items: start;
+}
+.cmap__wires { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.cmap__col { display: grid; gap: var(--space-3); position: relative; z-index: 1; }
+.cmap__col:first-child { grid-column: 1; }
+.cmap__col:last-child { grid-column: 3; }
+.cmap__head { margin: 0; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--color-text-subtle); }
+.cmap__group { display: grid; gap: 3px; }
+.cmap__item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2);
+  width: 100%; min-height: 36px; padding: 5px var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-surface); color: var(--color-text);
+  font: inherit; font-size: var(--text-sm); text-align: start; cursor: pointer;
+  transition: opacity .15s, background .15s, border-color .15s;
+}
+.cmap__item:hover { border-color: var(--color-accent-border); }
+.cmap__item:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.cmap__code { font-variant-numeric: tabular-nums; }
+.cmap__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmap__item--head { background: var(--color-surface-sunken); font-weight: var(--weight-semibold); }
+.cmap__item--sub { margin-inline-start: var(--space-3); width: calc(100% - var(--space-3)); }
+.cmap__col:last-child .cmap__item--sub { margin-inline-start: 0; }
+.cmap__esg { font-size: var(--text-2xs); color: var(--color-text-subtle); white-space: nowrap; }
+.cmap__item.is-miss { border-color: var(--color-warning); }
+.cmap__item.is-gap .cmap__text { color: var(--color-text-subtle); }
+.cmap__item.is-gap { border-style: dashed; }
+.cmap__item.is-sel { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
+.cmap__item.is-sel .cmap__esg, .cmap__item.is-sel .cmap__text { color: inherit; }
+.cmap__item.is-link { background: var(--color-accent-subtle); border-color: var(--color-accent); }
+.cmap__item.is-dim { opacity: .4; }
+.cmap__wire { fill: none; stroke: var(--color-accent); stroke-width: 1.25; opacity: .45; }
+.cmap__wire.is-on { stroke-width: 2.5; opacity: 1; }
+.cmap__wire.is-dim { opacity: .07; }
+.cmap__detail {
+  padding: var(--space-4); border: 1px solid var(--color-accent-border); border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: 0 6px 24px rgba(0,0,0,.12);
+  position: sticky; bottom: var(--space-3); z-index: 2; max-height: 40vh; overflow-y: auto;
+}
+.cmap__detail-title { margin: 0 0 var(--space-1); font-weight: var(--weight-bold); }
+.cmap__detail-sub { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+.cmap__detail ul { margin: 0; padding-inline-start: 1.2em; font-size: var(--text-sm); display: grid; gap: 4px; }
+
+@media (max-width: 760px) {
+  .cmap__board { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .cmap__wires { display: none; }
+  .cmap__col:last-child { grid-column: 1; }
+  .cmap__text { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .cmap__item { transition: none; } }
+
 </style>
     <!-- assets/css/glass.css -->
 <style>
@@ -4053,6 +4173,28 @@ window.I18N = (function () {
       "repeater.remove": "Kaldır",
       "repeater.empty": "Henüz kayıt eklenmedi.",
       "repeater.item": "Kayıt",
+      "ysp.search": "Alt ölçüt ara (kod veya metin)",
+      "ysp.none": "Henüz YÖKAK alt ölçütü seçilmedi.",
+      "ysp.open": "YÖKAK alt ölçütü seç ({n} seçili)",
+      "ysp.close": "Listeyi kapat",
+      "ysp.noMatch": "Aramayla eşleşen alt ölçüt yok.",
+      "cmap.intro": "Ölçütleriniz ile YÖKAK program akreditasyon alt ölçütleri arasındaki eşleme iki yönlü gösterilir. Soldaki bir ölçüte tıklayarak karşıladığı YÖKAK alt ölçütlerini, sağdaki bir alt ölçüte tıklayarak onu karşılayan ölçütlerinizi görebilirsiniz.",
+      "cmap.statLeaves": "ölçütünüz eşlendi",
+      "cmap.statYokak": "YÖKAK alt ölçütü kapsanıyor",
+      "cmap.statEsg": "ESG 1 standardı kapsanıyor",
+      "cmap.empty": "Eşleme görünümü, yukarıda genel ölçüt ekledikçe dolar.",
+      "cmap.filter": "Görünüm süzgeci",
+      "cmap.all": "Tüm eşlemeler",
+      "cmap.gaps": "Yalnızca boşluklar",
+      "cmap.hint": "Bir öğeye tıklayın; Esc seçimi temizler.",
+      "cmap.clear": "Seçimi temizle",
+      "cmap.agency": "Genel ölçütleriniz",
+      "cmap.yokak": "YÖKAK program akreditasyon alt ölçütleri",
+      "cmap.unmapped": "Eşleme yok",
+      "cmap.coversY": "Karşıladığı YÖKAK alt ölçütleri",
+      "cmap.coveredBy": "Bunu karşılayan ölçütleriniz",
+      "cmap.noneY": "Bu ölçüt henüz hiçbir YÖKAK alt ölçütüyle eşlenmedi.",
+      "cmap.noneA": "Bu YÖKAK alt ölçütünü karşılayan bir ölçütünüz yok.",
 
       "programme.search": "Program ara…",
       "programme.allLevels": "Tümü",
@@ -4272,6 +4414,28 @@ window.I18N = (function () {
       "repeater.remove": "Remove",
       "repeater.empty": "No entries added yet.",
       "repeater.item": "Entry",
+      "ysp.search": "Search sub-criteria (code or text)",
+      "ysp.none": "No YÖKAK sub-criterion selected yet.",
+      "ysp.open": "Select YÖKAK sub-criteria ({n} selected)",
+      "ysp.close": "Close list",
+      "ysp.noMatch": "No sub-criterion matches your search.",
+      "cmap.intro": "The mapping between your criteria and the YÖKAK programme accreditation sub-criteria is shown in both directions. Click a criterion on the left to see the YÖKAK sub-criteria it addresses, or a sub-criterion on the right to see which of your criteria address it. YÖKAK sub-criteria are published in Turkish only.",
+      "cmap.statLeaves": "of your criteria mapped",
+      "cmap.statYokak": "YÖKAK sub-criteria covered",
+      "cmap.statEsg": "ESG 1 standards covered",
+      "cmap.empty": "The mapping view fills in as you add general criteria above.",
+      "cmap.filter": "View filter",
+      "cmap.all": "All mappings",
+      "cmap.gaps": "Gaps only",
+      "cmap.hint": "Click an item; Esc clears the selection.",
+      "cmap.clear": "Clear selection",
+      "cmap.agency": "Your general criteria",
+      "cmap.yokak": "YÖKAK programme accreditation sub-criteria",
+      "cmap.unmapped": "Not mapped",
+      "cmap.coversY": "YÖKAK sub-criteria addressed",
+      "cmap.coveredBy": "Your criteria addressing it",
+      "cmap.noneY": "This criterion is not yet mapped to any YÖKAK sub-criterion.",
+      "cmap.noneA": "None of your criteria addresses this YÖKAK sub-criterion.",
 
       "programme.search": "Search programmes…",
       "programme.allLevels": "All levels",
@@ -6292,8 +6456,10 @@ window.PROGRAM_DATA = (function () {
    9 ana ölçüt, ESG 2027 (Draft 3) Bölüm 1'in 9 standardıyla birebir
    örtüşmektedir; `esg1` alanı bu karşılığı taşır.
 
-   Yalnızca ana başlıklar tutulur — alt ölçütler ve göstergeler bu
-   uygulamanın kapsamı dışındadır.
+   Alt ölçütler: "program_ulusal_ölçütler.xlsx", "Alt ölçüt" sütunu
+   (9 ana ölçüt altında 56 alt ölçüt). Ajansların genel ölçütleri bu alt
+   ölçütlerle eşlenir. Alt ölçüt metinleri yalnızca Türkçe yayımlanmıştır;
+   İngilizce arayüzde de Türkçe metin gösterilir.
    ========================================================================== */
 
 window.YOKAK_CRITERIA = (function () {
@@ -6303,6 +6469,14 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "1",
       esg1: "1.1",
+      subs: [
+        { code: "1.1", tr: "Programın kalite güvencesi süreçleri kurumun stratejik karar alma ve yönetişim mekanizmalarıyla ilişkilendirilmiştir." },
+        { code: "1.2", tr: "Program düzeyinde görev, yetki ve sorumluluklar tanımlıdır." },
+        { code: "1.3", tr: "Öğrenciler, mezunlar, öğretim elemanları, işverenler ve ilgili dış paydaşlar kalite güvencesi ve karar süreçlerine sistematik ve etkili bir şekilde katılır." },
+        { code: "1.4", tr: "Program kalite güvencesi süreçlerinin sonuçları ilgili paydaşlarla paylaşılır." },
+        { code: "1.5", tr: "Programda akademik özgürlük, akademik dürüstlük, kamu sorumluluğu, ayrımcılıkla mücadele ve sosyal kapsayıcılık ilkeleri gözetilir." },
+        { code: "1.6", tr: "Program kapsamındaki staj, işyeri eğitimi, uygulamalı eğitim ve benzeri öğrenme ortamları kalite güvencesi kapsamındadır (Bu alt ölçüt staj ve uygulamalı eğitimin olduğu programlar için geçerlidir)." },
+      ],
       name: {
         tr: "Kalite Güvencesi Politikası ve Yönetişim",
         en: "Quality Assurance Policy and Governance",
@@ -6311,6 +6485,15 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "2",
       esg1: "1.2",
+      subs: [
+        { code: "2.1", tr: "Program amaçları, mezun profili ve program öğrenme çıktıları açıkça tanımlanmıştır." },
+        { code: "2.2", tr: "Programın yeterlilikleri ilgili ulusal ve uluslararası yeterlilik çerçeveleriyle ilişkilendirilmiştir." },
+        { code: "2.3", tr: "Dersler, öğrenme çıktıları, öğrenci iş yükü ve ölçme-değerlendirme yapısı program bütünlüğünü destekler." },
+        { code: "2.4", tr: "Program tasarımı güncel, akademik, mesleki, toplumsal ve sektörel gelişmelerle ilişkilidir." },
+        { code: "2.5", tr: "Program tasarımı, onayı ve gözden geçirilmesi süreçlerine öğrenciler ve ilgili paydaşlar etkili biçimde katılır." },
+        { code: "2.6", tr: "Programın tasarım, onay ve güncelleme süreçleri tanımlı ve kurumsal karar mekanizmalarıyla güvence altındadır." },
+        { code: "2.7", tr: "Programın güncelliği ve amacına uygunluğu periyodik olarak gözden geçirilir." },
+      ],
       name: {
         tr: "Programın Tasarımı, Onayı, İzlenmesi ve Güncellenmesi",
         en: "Design, Approval, Monitoring and Updating of the Programme",
@@ -6319,6 +6502,16 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "3",
       esg1: "1.3",
+      subs: [
+        { code: "3.1", tr: "Program, öğrencilerin öğrenme sürecinde aktif rol almalarını destekler." },
+        { code: "3.2", tr: "Program, öğrenci çeşitliliğini ve farklı öğrenme ihtiyaçlarını dikkate alır." },
+        { code: "3.3", tr: "Programda kullanılan öğretim yöntemleri ve sunum biçimleri öğrenme çıktılarıyla uyumludur." },
+        { code: "3.4", tr: "Program, öğrenci özerkliğini, akademik rehberlik, danışmanlık ve öğrenme sürecinde karşılıklı saygıyı destekler." },
+        { code: "3.5", tr: "Ölçme-değerlendirme yöntemleri öğrenme çıktılarıyla uyumludur." },
+        { code: "3.6", tr: "Ölçme-değerlendirme süreçleri şeffaf, adil, güvenilir ve tutarlı biçimde yürütülür." },
+        { code: "3.7", tr: "Öğrencilere öğrenmelerini geliştirecek nitelikte geri bildirim sağlanır." },
+        { code: "3.8", tr: "Öğrenci şikâyet ve itiraz süreçleri görünür, erişilebilir ve işlevseldir." },
+      ],
       name: {
         tr: "Öğrenci Merkezli Öğrenme, Öğretme ve Ölçme-Değerlendirme",
         en: "Student-Centred Learning, Teaching and Assessment",
@@ -6327,6 +6520,14 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "4",
       esg1: "1.4",
+      subs: [
+        { code: "4.1", tr: "Programa kabul, kayıt ve yerleştirme süreçleri önceden tanımlanmış, yayımlanmış ve şeffaf biçimde yürütülür." },
+        { code: "4.2", tr: "Öğrencilerin programa uyumu ve öğrenim sürecine başlangıcı desteklenir." },
+        { code: "4.3", tr: "Öğrenci ilerlemesi ve akademik gelişimi tanımlı süreçlerle takip edilir." },
+        { code: "4.4", tr: "Öğrenci hareketliliği, geçişler ve önceki öğrenmelerin tanınması adil ve tutarlı biçimde yürütülür." },
+        { code: "4.5", tr: "Mezuniyet koşulları ve yeterliliklerin belgelendirilmesi açık ve güvenilirdir." },
+        { code: "4.6", tr: "Öğrenci yaşam döngüsüne ilişkin kurallar öğrencilere açık, erişilebilir ve güncel biçimde sunulur." },
+      ],
       name: {
         tr: "Öğrenci Kabulü, İlerlemesi, Tanınma ve Mezuniyet",
         en: "Student Admission, Progression, Recognition and Graduation",
@@ -6335,6 +6536,15 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "5",
       esg1: "1.5",
+      subs: [
+        { code: "5.1", tr: "Programın öğretim kadrosu nicelik ve nitelik bakımından programın amaçları ve öğrenme çıktılarıyla uyumludur." },
+        { code: "5.2", tr: "Programın öğretim kadrosu ihtiyacının belirlenmesi ve öğretim elemanlarının görevlendirilmesi süreçleri adil, şeffaf ve tanımlı esaslara dayanır." },
+        { code: "5.3", tr: "Öğretim elemanlarının eğitim-öğretim yetkinlikleri desteklenir." },
+        { code: "5.4", tr: "Öğretim elemanlarının akademik, mesleki ve bilimsel gelişimi programın niteliğini destekler." },
+        { code: "5.5", tr: "Öğretim elemanlarının eğitim-öğretim performansı çoklu geri bildirim kaynaklarıyla değerlendirilir." },
+        { code: "5.6", tr: "Eğitim-öğretimi destekleyen idari, teknik ve uygulama personeli programın ihtiyaçlarını karşılayacak yeterliliktedir." },
+        { code: "5.7", tr: "Staj, işyeri eğitimi, klinik uygulama, okul deneyimi, mesleki uygulama, saha çalışması veya benzeri süreçlerde görev alan eğiticilerin, uygulama sorumluları ve mesleki paydaşların yeterliliği güvence altındadır. (Bu alt ölçüt staj ve uygulamalı eğitimin olduğu programlar için geçerlidir.)" },
+      ],
       name: {
         tr: "Öğretim Kadrosu ve Eğitim-Öğretimi Destekleyen Personel",
         en: "Teaching Staff and Staff Supporting Education",
@@ -6343,6 +6553,14 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "6",
       esg1: "1.6",
+      subs: [
+        { code: "6.1", tr: "Programın fiziksel, dijital ve teknolojik öğrenme altyapısı program amaçlarıyla uyumludur." },
+        { code: "6.2", tr: "Programın öğrenme kaynakları yeterli, güncel ve erişilebilirdir." },
+        { code: "6.3", tr: "Programın uygulamalı eğitim ortamları güvenli, yeterli ve öğrenme çıktılarıyla uyumludur. (Bu alt ölçüt uygulamalı eğitimin olduğu programlar için geçerlidir.)" },
+        { code: "6.4", tr: "Öğrenci kaynakları ve destek hizmetleri öğrenci ihtiyaçlarıyla uyumludur ve öğrenciler bu hizmetlerden düzenli olarak haberdar edilir." },
+        { code: "6.5", tr: "Öğrenme ortamı farklı öğrenci profilleri için erişilebilir ve kapsayıcıdır." },
+        { code: "6.6", tr: "Program, öğrenci hareketliliği süreçlerini destekleyen hizmetlere sahiptir." },
+      ],
       name: {
         tr: "Öğrenme Ortamı, Kaynaklar ve Öğrenci Desteği",
         en: "Learning Environment, Resources and Student Support",
@@ -6351,6 +6569,14 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "7",
       esg1: "1.7",
+      subs: [
+        { code: "7.1", tr: "Program düzeyinde karar alma süreçlerini destekleyen ilgili ve güvenilir veriler tanımlanmıştır." },
+        { code: "7.2", tr: "Program verileri düzenli olarak toplanır, analiz edilir ve yorumlanır." },
+        { code: "7.3", tr: "Öğrenci, mezun, öğretim elemanı, işveren ve dış paydaş geri bildirimleri sistematik biçimde değerlendirilir." },
+        { code: "7.4", tr: "Programda veriye dayalı karar alma ve program iyileştirme mekanizmaları işletilir." },
+        { code: "7.5", tr: "Alınan iyileştirme kararlarının sonuçları izlenir ve etkililiği değerlendirilir." },
+        { code: "7.6", tr: "Program bilgi yönetimi süreçlerinde veri güvenliği, gizlilik ve etik ilkeler gözetilir." },
+      ],
       name: {
         tr: "Bilgi Yönetimi ve Sürekli İyileştirme",
         en: "Information Management and Continuous Improvement",
@@ -6359,6 +6585,15 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "8",
       esg1: "1.8",
+      subs: [
+        { code: "8.1", tr: "Program bilgileri kamuoyuna açık, doğru, güncel ve erişilebilir biçimde sunulur." },
+        { code: "8.2", tr: "Program amaçları, öğrenme çıktıları ve yeterlilikleri açık biçimde yayımlanır." },
+        { code: "8.3", tr: "Dersler, öğretim yöntemleri, ölçme-değerlendirme ve öğrenci iş yüküne ilişkin bilgiler erişilebilirdir." },
+        { code: "8.4", tr: "Öğrenme kaynakları, öğrenci destek hizmetleri ve başvuru yolları hakkında bilgi sağlanır." },
+        { code: "8.5", tr: "Programın kalite güvencesi süreçleri ve temel çıktıları kamuoyuyla uygun düzeyde paylaşılır." },
+        { code: "8.6", tr: "Kamuoyuna sunulan bilgiler nesnel, tutarlı ve yanıltıcı olmayan bir dille hazırlanır." },
+        { code: "8.7", tr: "Kamuoyunu bilgilendirme süreçlerinin sorumlulukları ve güncelleme mekanizmaları tanımlıdır." },
+      ],
       name: {
         tr: "Kamuoyunu Bilgilendirme ve Şeffaflık",
         en: "Public Information and Transparency",
@@ -6367,6 +6602,12 @@ window.YOKAK_CRITERIA = (function () {
     {
       code: "9",
       esg1: "1.9",
+      subs: [
+        { code: "9.1", tr: "Program, dış kalite güvencesi (kurumsal ve/veya program) ve akreditasyon süreçlerine ilişkin yükümlülüklerini tanımlar ve takip eder." },
+        { code: "9.2", tr: "Program, dış değerlendirme (kurumsal ve/veya program) ve akreditasyon süreçlerine kanıta dayalı biçimde hazırlanır." },
+        { code: "9.3", tr: "Dış değerlendirme (kurumsal ve/veya program) raporları, kararları ve gelişmeye açık alanlar program düzeyinde ele alınır." },
+        { code: "9.4", tr: "Program, dış kalite güvencesi (kurumsal ve/veya program) süreçlerinden doğan iyileştirme eylemlerini izler. (Hakkında daha önce program veya kurum düzeyinde dış değerlendirme bulgusu bulunmayan programlar için geçerli değildir)" },
+      ],
       name: {
         tr: "Dış Kalite Güvencesi (Kurumsal ve/veya Program) ve Akreditasyon Döngüsü",
         en: "External Quality Assurance (Institutional and/or Programme) and the Accreditation Cycle",
@@ -6374,8 +6615,27 @@ window.YOKAK_CRITERIA = (function () {
     },
   ];
 
+  /* Düz alt ölçüt dizini: kod → { code, tr, main } */
+  var subIndex = {};
+  var allSubs = [];
+  main.forEach(function (m) {
+    (m.subs || []).forEach(function (sc) {
+      var rec = { code: sc.code, tr: sc.tr, main: m };
+      subIndex[sc.code] = rec;
+      allSubs.push(rec);
+    });
+  });
+
   return {
     main: main,
+
+    /** Tüm alt ölçütler, sırayla / every sub-criterion, in order */
+    subs: allSubs,
+
+    /** Kod ile alt ölçüt bul (ör. "3.5") / find a sub-criterion by code */
+    findSub: function (code) {
+      return subIndex[String(code)] || null;
+    },
 
     /** Kod ile ana ölçüt bul / find a main criterion by code */
     find: function (code) {
@@ -8785,9 +9045,9 @@ window.SCHEMA = (function () {
               label: { tr: "Genel ölçütler", en: "General criteria" },
               hint: {
                 tr:
-                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır.",
+                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır. Alt ölçütü olmayan her ana ölçüt ve her alt ölçüt, en az bir YÖKAK program akreditasyon alt ölçütüyle eşlenmelidir.",
                 en:
-                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional.",
+                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional. Every main criterion without sub-criteria, and every sub-criterion, must be mapped to at least one YÖKAK programme accreditation sub-criterion.",
               },
               addLabel: { tr: "Genel ölçüt ekle", en: "Add general criterion" },
               itemFields: [
@@ -8796,15 +9056,16 @@ window.SCHEMA = (function () {
                 /* Alt ölçüt girilmişse ana ölçüt yalnızca başlık olabilir */
                 { type: "textarea", id: "desc", required: true, requiredUnless: "subs", minLength: 50, label: { tr: "Ölçüt tanımı", en: "Criterion description" } },
                 {
-                  type: "select", id: "esgLink", required: true,
+                  /* Alt ölçüt girilmemişse eşleme ana ölçüt üzerinden yapılır;
+                     alt ölçüt varsa her alt ölçüt kendi eşlemesini taşır. */
+                  type: "yokak-subs", id: "yokakSubs", required: true, requiredUnless: "subs", hideWhen: "subs",
                   label: {
-                    tr: "İlişkili YÖKAK Program Akreditasyon Ölçütü (ESG 1)",
-                    en: "Related YÖKAK Programme Accreditation Criterion (ESG 1)",
+                    tr: "Karşıladığı YÖKAK program akreditasyon alt ölçütleri",
+                    en: "YÖKAK programme accreditation sub-criteria addressed",
                   },
-                  options: window.YOKAK_CRITERIA.options(),
                 },
                 {
-                  /* İsteğe bağlı alt ölçütler; ana ölçütün ESG 1 eşlemesini devralır */
+                  /* İsteğe bağlı alt ölçütler; her biri kendi YÖKAK eşlemesini taşır */
                   type: "subrows", id: "subs",
                   label: { tr: "Alt ölçütler (isteğe bağlı)", en: "Sub-criteria (optional)" },
                   addLabel: { tr: "Alt ölçüt ekle", en: "Add sub-criterion" },
@@ -8813,11 +9074,17 @@ window.SCHEMA = (function () {
                     { type: "text", id: "code", required: true, label: { tr: "Alt ölçüt no", en: "Sub-criterion no." }, placeholder: { tr: "ör. 1.1", en: "e.g. 1.1" } },
                     { type: "text", id: "title", required: true, label: { tr: "Alt ölçüt başlığı", en: "Sub-criterion title" } },
                     { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Alt ölçüt tanımı", en: "Sub-criterion description" } },
+                    {
+                      type: "yokak-subs", id: "yokakSubs", required: true,
+                      label: { tr: "Karşıladığı YÖKAK alt ölçütleri", en: "YÖKAK sub-criteria addressed" },
+                    },
                   ],
                 },
               ],
             },
             { type: "url", id: "criteria.generalUrl", label: { tr: "Genel ölçütlerin yayımlandığı adres", en: "URL where the general criteria are published" }, placeholder: { tr: "https://…", en: "https://…" } },
+            /* Yalnızca gösterim: ajans ölçütleri ↔ YÖKAK alt ölçütleri eşleme ekranı */
+            { type: "criteria-map", label: { tr: "Eşleme görünümü", en: "Mapping view" } },
           ],
         },
         {
@@ -9508,6 +9775,144 @@ window.Fields = (function () {
     return box;
   }
 
+  /* ------------------------------------------------------------------
+     YÖKAK alt ölçüt seçici / YÖKAK sub-criteria picker
+     Değer: alt ölçüt kodları dizisi, ör. ["2.1", "2.3"].
+     ------------------------------------------------------------------ */
+  function yokakSubsPicker(baseId, value, onChange) {
+    var Y = window.YOKAK_CRITERIA;
+    var chosen = (Array.isArray(value) ? value : []).slice();
+    var box = el("div", { class: "ysp" });
+    var chips = el("div", { class: "ysp__chips" });
+    var toggle = el("button", { type: "button", class: "btn btn--secondary btn--sm ysp__toggle", "aria-expanded": "false", id: baseId }, []);
+    var panel = el("div", { class: "ysp__panel", hidden: "" });
+    var search = el("input", {
+      class: "input ysp__search", type: "search",
+      placeholder: t("ysp.search"), "aria-label": t("ysp.search"),
+    });
+    var list = el("div", { class: "ysp__list" });
+
+    function sorted() {
+      return Y.subs.map(function (r) { return r.code; }).filter(function (c) {
+        return chosen.indexOf(c) >= 0;
+      });
+    }
+
+    function emit() {
+      chosen = sorted();
+      onChange(chosen.slice());
+      drawChips();
+    }
+
+    function drawChips() {
+      chips.innerHTML = "";
+      if (!chosen.length) {
+        chips.appendChild(el("span", { class: "ysp__none", text: t("ysp.none") }));
+      }
+      chosen.forEach(function (code) {
+        var r = Y.findSub(code);
+        var x = el("button", {
+          type: "button", class: "ysp__x",
+          "aria-label": t("a11y.remove") + " " + code, title: t("repeater.remove"),
+        }, [icon("x", "ysp__x-icon")]);
+        x.addEventListener("click", function () {
+          chosen = chosen.filter(function (c) { return c !== code; });
+          var cb = list.querySelector('input[value="' + code + '"]');
+          if (cb) cb.checked = false;
+          emit();
+        });
+        chips.appendChild(el("span", { class: "ysp__chip", title: r ? r.tr : code }, [
+          el("b", { text: code }),
+          el("span", { class: "ysp__chip-text", text: r ? r.tr : "" }),
+          x,
+        ]));
+      });
+      toggle.textContent = "";
+      toggle.appendChild(icon(panel.hidden ? "plus" : "x", "btn__icon"));
+      toggle.appendChild(document.createTextNode(
+        panel.hidden ? t("ysp.open", { n: chosen.length }) : t("ysp.close")
+      ));
+    }
+
+    function drawList() {
+      list.innerHTML = "";
+      var q = search.value.trim().toLocaleLowerCase("tr");
+      Y.main.forEach(function (m) {
+        var hits = (m.subs || []).filter(function (sc) {
+          return !q || (sc.code + " " + sc.tr + " " + m.name.tr).toLocaleLowerCase("tr").indexOf(q) >= 0;
+        });
+        if (!hits.length) return;
+        var grp = el("fieldset", { class: "ysp__group" });
+        grp.appendChild(el("legend", { class: "ysp__legend", text: m.code + ". " + pick(m.name) + " · ESG " + m.esg1 }));
+        hits.forEach(function (sc) {
+          var cid = baseId + "_y_" + sc.code.replace(".", "_");
+          var cb = el("input", { type: "checkbox", id: cid, value: sc.code });
+          cb.checked = chosen.indexOf(sc.code) >= 0;
+          cb.addEventListener("change", function () {
+            if (cb.checked) { if (chosen.indexOf(sc.code) < 0) chosen.push(sc.code); }
+            else chosen = chosen.filter(function (c) { return c !== sc.code; });
+            emit();
+          });
+          grp.appendChild(el("label", { class: "ysp__opt", for: cid }, [
+            cb, el("b", { text: sc.code }), el("span", { text: sc.tr }),
+          ]));
+        });
+        list.appendChild(grp);
+      });
+      if (!list.childNodes.length) list.appendChild(el("p", { class: "ysp__none", text: t("ysp.noMatch") }));
+    }
+
+    toggle.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+      if (!panel.hidden) { drawList(); search.focus(); }
+      drawChips();
+    });
+    search.addEventListener("input", drawList);
+    search.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { panel.hidden = true; drawChips(); toggle.focus(); }
+    });
+
+    panel.appendChild(search);
+    panel.appendChild(list);
+    box.appendChild(chips);
+    box.appendChild(toggle);
+    box.appendChild(panel);
+    drawChips();
+    return box;
+  }
+
+  /**
+   * Ajansın genel ölçütlerini eşlenebilir yapraklara açar: alt ölçütü olan
+   * ana ölçütün yaprakları alt ölçütleridir, olmayanın kendisidir.
+   */
+  function criteriaLeaves() {
+    var rows = S.get("criteria.general", []) || [];
+    var out = [];
+    rows.forEach(function (row, i) {
+      if (!row) return;
+      var kids = Array.isArray(row.subs) ? row.subs : [];
+      var group = { key: "g" + i, code: row.code || String(i + 1), title: row.title || "", leaves: [] };
+      if (kids.length) {
+        kids.forEach(function (k, j) {
+          group.leaves.push({
+            key: "g" + i + "_" + j, code: (k && k.code) || group.code + "." + (j + 1),
+            title: (k && k.title) || "", desc: (k && k.desc) || "",
+            yokak: (k && Array.isArray(k.yokakSubs)) ? k.yokakSubs : [], group: group,
+          });
+        });
+      } else {
+        group.leaves.push({
+          key: "g" + i, code: group.code, title: group.title, desc: row.desc || "",
+          yokak: Array.isArray(row.yokakSubs) ? row.yokakSubs : [], group: group, single: true,
+          legacy: row.esgLink || null,
+        });
+      }
+      out.push(group);
+    });
+    return out;
+  }
+
   function repeater(field) {
     var list = el("div", { class: "repeater" });
     var holder = el("div", {}, [list]);
@@ -9555,7 +9960,18 @@ window.Fields = (function () {
             item.appendChild(subRows(sub, subId, row, idx));
             return;
           }
-          if (sub.type === "textarea") {
+          // hideWhen: ilgili alan doluysa bu alan gösterilmez (ör. alt ölçüt
+          // varsa eşleme ana ölçütte değil alt ölçütlerde yapılır)
+          if (sub.hideWhen && !V.isEmpty(row[sub.hideWhen])) return;
+          if (sub.type === "yokak-subs") {
+            control = yokakSubsPicker(subId, row[sub.id], function (val) {
+              var next = rows().slice();
+              next[idx] = Object.assign({}, next[idx]);
+              if (val.length) next[idx][sub.id] = val;
+              else delete next[idx][sub.id];
+              persist(next);
+            });
+          } else if (sub.type === "textarea") {
             control = el("textarea", { class: "textarea", id: subId, rows: "3" });
             control.value = row[sub.id] || "";
           } else if (sub.type === "select") {
@@ -9584,7 +10000,7 @@ window.Fields = (function () {
               max: sub.max,
             });
           }
-          if (sub.type !== "file") {
+          if (sub.type !== "file" && sub.type !== "yokak-subs") {
             control.addEventListener("input", function () {
               var next = rows().slice();
               next[idx] = Object.assign({}, next[idx]);
@@ -9657,6 +10073,23 @@ window.Fields = (function () {
 
         sub.itemFields.forEach(function (kf) {
           var kid_id = baseId + "_" + k + "_" + kf.id;
+          if (kf.type === "yokak-subs") {
+            card.appendChild(el("div", { class: "field field--inline" }, [
+              el("span", { class: "field__label", id: kid_id + "_lbl" }, [
+                document.createTextNode(pick(kf.label)),
+                kf.required ? el("span", { class: "field__required", text: "*" }) : null,
+              ]),
+              yokakSubsPicker(kid_id, kid[kf.id], function (val) {
+                var cur = rows()[idx] || {};
+                var nk = (Array.isArray(cur[sub.id]) ? cur[sub.id] : []).slice();
+                nk[k] = Object.assign({}, nk[k]);
+                if (val.length) nk[k][kf.id] = val;
+                else delete nk[k][kf.id];
+                save(nk, false);
+              }),
+            ]));
+            return;
+          }
           var c = kf.type === "textarea"
             ? el("textarea", { class: "textarea", id: kid_id, rows: "3" })
             : el("input", {
@@ -10818,6 +11251,258 @@ window.Fields = (function () {
   }
 
   /* ------------------------------------------------------------------
+     Eşleme görünümü / criteria mapping view
+     Sol: ajansın genel ölçütleri (ana / alt) · Sağ: YÖKAK alt ölçütleri.
+     Bir öğe seçildiğinde karşı taraftaki bağlantıları vurgulanır; geniş
+     ekranda iki sütun arasında bağlantı çizgileri çizilir.
+     ------------------------------------------------------------------ */
+  function criteriaMap(field) {
+    var Y = window.YOKAK_CRITERIA;
+    var holder = el("div", { class: "cmap" });
+    var sel = null;          // { side: "a"|"y", keys: [...] , label }
+    var onlyGaps = false;
+    var model = null;
+    var board = null, svg = null;
+
+    function build() {
+      var groups = criteriaLeaves();
+      var leaves = [];
+      groups.forEach(function (g) { leaves = leaves.concat(g.leaves); });
+      var byY = {};
+      leaves.forEach(function (l) {
+        l.yokak.forEach(function (c) {
+          (byY[c] = byY[c] || []).push(l);
+        });
+      });
+      var esg = {};
+      Object.keys(byY).forEach(function (c) {
+        var r = Y.findSub(c);
+        if (r) esg[r.main.esg1] = true;
+      });
+      return { groups: groups, leaves: leaves, byY: byY, esg: esg };
+    }
+
+    /* Seçimin karşı taraftaki bağlantıları: { a: {key:1}, y: {code:1} } */
+    function linked() {
+      var a = {}, y = {};
+      if (!sel) return { a: a, y: y };
+      if (sel.side === "a") {
+        sel.keys.forEach(function (k) {
+          a[k] = 1;
+          var l = model.leaves.filter(function (x) { return x.key === k; })[0];
+          if (l) l.yokak.forEach(function (c) { y[c] = 1; });
+        });
+      } else {
+        sel.keys.forEach(function (c) {
+          y[c] = 1;
+          (model.byY[c] || []).forEach(function (l) { a[l.key] = 1; });
+        });
+      }
+      return { a: a, y: y };
+    }
+
+    function stat(n, of, label, warn) {
+      return el("div", { class: "cmap__stat" + (warn ? " cmap__stat--warn" : "") }, [
+        el("span", { class: "cmap__stat-n" }, [
+          document.createTextNode(String(n)),
+          el("small", { text: " / " + of }),
+        ]),
+        el("span", { class: "cmap__stat-l", text: label }),
+      ]);
+    }
+
+    function pickSel(side, keys, label) {
+      var same = sel && sel.side === side && sel.keys.join() === keys.join();
+      sel = same ? null : { side: side, keys: keys, label: label };
+      render();
+    }
+
+    function item(side, keys, code, text, extra, cls) {
+      var b = el("button", {
+        type: "button",
+        class: "cmap__item " + (cls || ""),
+        "data-side": side,
+        "data-key": keys.length === 1 ? keys[0] : "",
+        "aria-pressed": "false",
+        title: text,
+      }, [
+        el("b", { class: "cmap__code", text: code }),
+        el("span", { class: "cmap__text", text: text || "—" }),
+        extra || null,
+      ]);
+      b.addEventListener("click", function () { pickSel(side, keys, code + " " + (text || "")); });
+      return b;
+    }
+
+    function render() {
+      model = build();
+      holder.innerHTML = "";
+      var L = linked();
+      var mapped = model.leaves.filter(function (l) { return l.yokak.length; }).length;
+      var covered = Object.keys(model.byY).filter(function (c) { return Y.findSub(c); }).length;
+
+      holder.appendChild(el("div", { class: "cmap__stats" }, [
+        stat(mapped, model.leaves.length, t("cmap.statLeaves"), mapped < model.leaves.length),
+        stat(covered, Y.subs.length, t("cmap.statYokak")),
+        stat(Object.keys(model.esg).length, 9, t("cmap.statEsg")),
+      ]));
+
+      if (!model.leaves.length) {
+        holder.appendChild(el("div", { class: "alert alert--info" }, [
+          icon("info", "alert__icon"), el("div", { text: t("cmap.empty") }),
+        ]));
+        return;
+      }
+
+      /* Araç çubuğu: tümü / yalnızca boşluklar */
+      var seg = el("div", { class: "seg", role: "group", "aria-label": t("cmap.filter") });
+      [[false, t("cmap.all")], [true, t("cmap.gaps")]].forEach(function (o) {
+        var b = el("button", { type: "button", class: "seg__btn", "aria-pressed": onlyGaps === o[0] ? "true" : "false", text: o[1] });
+        b.addEventListener("click", function () { onlyGaps = o[0]; sel = null; render(); });
+        seg.appendChild(b);
+      });
+      var clear = sel ? el("button", { type: "button", class: "btn btn--ghost btn--sm" }, [
+        icon("x", "btn__icon"), document.createTextNode(t("cmap.clear")),
+      ]) : null;
+      if (clear) clear.addEventListener("click", function () { sel = null; render(); });
+      holder.appendChild(el("div", { class: "cmap__bar" }, [
+        seg, el("span", { class: "cmap__hint", text: t("cmap.hint") }), clear,
+      ]));
+
+      board = el("div", { class: "cmap__board" + (sel ? " has-sel" : "") });
+      svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "cmap__wires");
+      svg.setAttribute("aria-hidden", "true");
+
+      /* Sol sütun — ajans ölçütleri */
+      var colA = el("div", { class: "cmap__col" }, [el("p", { class: "cmap__head", text: t("cmap.agency") })]);
+      model.groups.forEach(function (g) {
+        var leaves = g.leaves.filter(function (l) { return !onlyGaps || !l.yokak.length; });
+        if (!leaves.length) return;
+        var box = el("div", { class: "cmap__group" });
+        if (!g.leaves[0].single) {
+          box.appendChild(item("a", g.leaves.map(function (l) { return l.key; }), g.code, g.title, null, "cmap__item--head"));
+        }
+        leaves.forEach(function (l) {
+          var miss = !l.yokak.length;
+          var b = item("a", [l.key], l.code, l.title,
+            el("span", { class: "badge " + (miss ? "badge--warning" : "badge--neutral"), text: miss ? t("cmap.unmapped") : String(l.yokak.length) }),
+            (l.single ? "" : "cmap__item--sub") + (miss ? " is-miss" : ""));
+          if (sel) {
+            if (L.a[l.key]) b.classList.add(sel.side === "a" ? "is-sel" : "is-link");
+            else b.classList.add("is-dim");
+            b.setAttribute("aria-pressed", L.a[l.key] && sel.side === "a" ? "true" : "false");
+          }
+          box.appendChild(b);
+        });
+        colA.appendChild(box);
+      });
+
+      /* Sağ sütun — YÖKAK alt ölçütleri */
+      var colY = el("div", { class: "cmap__col" }, [el("p", { class: "cmap__head", text: t("cmap.yokak") })]);
+      Y.main.forEach(function (m) {
+        var subs = (m.subs || []).filter(function (sc) { return !onlyGaps || !model.byY[sc.code]; });
+        if (!subs.length) return;
+        var box = el("div", { class: "cmap__group" });
+        box.appendChild(item("y", (m.subs || []).map(function (x) { return x.code; }), m.code, pick(m.name),
+          el("span", { class: "cmap__esg", text: "ESG " + m.esg1 }), "cmap__item--head"));
+        subs.forEach(function (sc) {
+          var n = (model.byY[sc.code] || []).length;
+          var b = item("y", [sc.code], sc.code, sc.tr,
+            n ? el("span", { class: "badge badge--neutral", text: String(n) }) : null,
+            "cmap__item--sub" + (n ? "" : " is-gap"));
+          if (sel) {
+            if (L.y[sc.code]) b.classList.add(sel.side === "y" ? "is-sel" : "is-link");
+            else b.classList.add("is-dim");
+            b.setAttribute("aria-pressed", L.y[sc.code] && sel.side === "y" ? "true" : "false");
+          }
+          box.appendChild(b);
+        });
+        colY.appendChild(box);
+      });
+
+      board.appendChild(colA);
+      board.appendChild(svg);
+      board.appendChild(colY);
+      holder.appendChild(board);
+
+      /* Ayrıntı — seçilen öğe ve karşılıkları */
+      var det = el("div", { class: "cmap__detail", "aria-live": "polite" });
+      if (sel) {
+        det.appendChild(el("p", { class: "cmap__detail-title", text: sel.label }));
+        var other = sel.side === "a"
+          ? Object.keys(L.y).map(function (c) { var r = Y.findSub(c); return r ? [c, r.tr] : null; }).filter(Boolean)
+          : model.leaves.filter(function (l) { return L.a[l.key]; }).map(function (l) { return [l.code, l.title]; });
+        det.appendChild(el("p", { class: "cmap__detail-sub", text:
+          (sel.side === "a" ? t("cmap.coversY") : t("cmap.coveredBy")) + " (" + other.length + ")" }));
+        if (other.length) {
+          det.appendChild(el("ul", {}, other.map(function (o) {
+            return el("li", {}, [el("b", { text: o[0] + " " }), document.createTextNode(o[1] || "—")]);
+          })));
+        } else {
+          det.appendChild(el("p", { class: "cmap__hint", text: sel.side === "a" ? t("cmap.noneY") : t("cmap.noneA") }));
+        }
+        holder.appendChild(det);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    /* Bağlantı çizgileri — iki sütun yan yanayken çizilir */
+    function draw() {
+      if (!board || !svg || !board.isConnected) return;
+      svg.innerHTML = "";
+      var br = board.getBoundingClientRect();
+      if (!br.width || getComputedStyle(svg).display === "none") return;
+      svg.setAttribute("width", br.width);
+      svg.setAttribute("height", br.height);
+      var L = linked();
+      var pos = {};
+      board.querySelectorAll(".cmap__item--sub, .cmap__item[data-side=a]").forEach(function (b) {
+        var k = b.getAttribute("data-key");
+        if (!k) return;
+        var r = b.getBoundingClientRect();
+        pos[b.getAttribute("data-side") + ":" + k] = r;
+      });
+      model.leaves.forEach(function (l) {
+        var a = pos["a:" + l.key];
+        if (!a) return;
+        l.yokak.forEach(function (c) {
+          var y = pos["y:" + c];
+          if (!y) return;
+          var x1 = a.right - br.left, y1 = a.top + a.height / 2 - br.top;
+          var x2 = y.left - br.left, y2 = y.top + y.height / 2 - br.top;
+          var mx = (x1 + x2) / 2;
+          var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", "M" + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + x2 + " " + y2);
+          var on = sel && L.a[l.key] && L.y[c];
+          path.setAttribute("class", "cmap__wire" + (on ? " is-on" : sel ? " is-dim" : ""));
+          svg.appendChild(path);
+        });
+      });
+    }
+
+    var pending = null;
+    S.onChange(function (path) {
+      if (String(path).indexOf("criteria.general") !== 0 && path !== "__replaced") return;
+      clearTimeout(pending);
+      pending = setTimeout(render, 200);
+    });
+    var mapResize = new ResizeObserver(function () { requestAnimationFrame(draw); });
+    mapResize.observe(holder);
+    holder.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && sel) { sel = null; render(); }
+    });
+
+    render();
+    return wrap(field, el("div", {}, [
+      el("h3", { class: "cmap__title", text: pick(field.label) }),
+      el("p", { class: "field__hint", text: t("cmap.intro") }),
+      holder,
+    ]), { noLabel: true });
+  }
+
+  /* ------------------------------------------------------------------
      ESG standardı gösterimi / ESG standard display block
      ------------------------------------------------------------------ */
   function esgStandard(field) {
@@ -10858,15 +11543,29 @@ window.Fields = (function () {
 
     /**
      * Ajansın Genel Ölçütler adımında tanımladığı ölçütlerden, verilen ESG 1
-     * standardına eşlenmiş olanları döndürür. Her genel ölçüt bir YÖKAK ana
-     * ölçütüne (esgLink) bağlanır; ana ölçütlerin de ESG 1 karşılığı vardır.
+     * standardına eşlenmiş olanları döndürür. Ölçütler (veya alt ölçütleri)
+     * YÖKAK alt ölçütlerine eşlenir; her YÖKAK ana ölçütünün ESG 1 karşılığı
+     * vardır.
      */
     function mappedCriteria(esgCode) {
+      var Y = window.YOKAK_CRITERIA;
       var rows = S.get("criteria.general", []) || [];
       return rows.filter(function (row) {
-        if (!row || !row.esgLink) return false;
-        var main = window.YOKAK_CRITERIA.find(row.esgLink);
-        return main && main.esg1 === esgCode;
+        if (!row) return false;
+        var codes = (row.yokakSubs || []).slice();
+        (row.subs || []).forEach(function (k) {
+          codes = codes.concat((k && k.yokakSubs) || []);
+        });
+        var hit = codes.some(function (c) {
+          var r = Y.findSub(c);
+          return r && r.main.esg1 === esgCode;
+        });
+        // Eski kayıtlar: ana ölçüt düzeyinde tek ESG eşlemesi (esgLink)
+        if (!hit && !codes.length && row.esgLink) {
+          var main = Y.find(row.esgLink);
+          hit = !!(main && main.esg1 === esgCode);
+        }
+        return hit;
       });
     }
 
@@ -11262,6 +11961,8 @@ window.Fields = (function () {
         return esgStandard(field);
       case "esg1-coverage":
         return esg1Coverage(field);
+      case "criteria-map":
+        return criteriaMap(field);
       case "document-list":
         return documentList(field);
       case "file-upload":
@@ -12015,9 +12716,17 @@ window.Fields = (function () {
                   if (!Array.isArray(shown) || !shown.length) return null;
                   return pick(sf.label) + ": " + shown
                     .map(function (k) {
-                      return [k.code, k.title].filter(Boolean).join(" ") || "—";
+                      var head = [k.code, k.title].filter(Boolean).join(" ") || "—";
+                      var ys = Array.isArray(k.yokakSubs) && k.yokakSubs.length
+                        ? " → YÖKAK " + k.yokakSubs.join(", ") : "";
+                      return head + ys;
                     })
                     .join("; ");
+                }
+                // YÖKAK alt ölçüt eşlemesi kodlarla özetlenir
+                if (sf.type === "yokak-subs") {
+                  if (!Array.isArray(shown) || !shown.length) return null;
+                  return pick(sf.label) + ": " + shown.join(", ");
                 }
                 // Yüklenen dosya bir nesnedir; özette adıyla anılır
                 if (sf.type === "file") {
