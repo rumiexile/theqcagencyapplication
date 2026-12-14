@@ -461,16 +461,16 @@ Ajansın **kendi** genel ölçütleri iki düzeyli girilebilir: her kayıt bir
 eklenmiş ana ölçüt yalnızca başlık olarak kalabilir; tanımı isteğe bağlı olur.
 
 **Eşleme kuralı:** alt ölçütü olmayan her ana ölçüt ve her alt ölçüt **en az
-bir YÖKAK alt ölçütüyle** eşlenmelidir (`yokakSubs: ["2.1", "8.2"]`, çoklu
+bir YÖKAK Program Akreditasyonu Ölçütüyle** eşlenmelidir (`yokakSubs: ["2.1", "8.2"]`, çoklu
 seçim). Alt ölçütü olan ana ölçütte eşleme alt ölçütler üzerinden yapılır.
 Eski sürümdeki ana ölçüt düzeyindeki tekli ESG eşlemesi (`esgLink`) okunmaya
 devam eder, ancak kayıt yeniden eşlenene kadar adım eksik sayılır.
 
 Genel Ölçütler adımının sonunda **etkileşimli eşleme görünümü** yer alır:
-solda ajansın ölçütleri, sağda YÖKAK alt ölçütleri; aralarında bağlantı
+solda ajansın ölçütleri, sağda YÖKAK Program Akreditasyonu Ölçütleri; aralarında bağlantı
 çizgileri. Bir öğeye tıklanınca karşı taraftaki bağlantıları vurgulanır ve
 ayrıntısı listelenir; "Yalnızca boşluklar" süzgeci eşlenmemiş ölçütleri ve
-kapsanmayan YÖKAK alt ölçütlerini gösterir.
+kapsanmayan YÖKAK Program Akreditasyonu Ölçütlerini gösterir.
 
 Bu eşleme "Ölçütlerin ESG 1 uyumu" adımını da besler: seçilen YÖKAK alt
 ölçütlerinin ana ölçütü üzerinden her ESG 1 standardının altında, ajansın o

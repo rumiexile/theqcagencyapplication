@@ -868,9 +868,9 @@ window.SCHEMA = (function () {
               label: { tr: "Genel ölçütler", en: "General criteria" },
               hint: {
                 tr:
-                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır. Alt ölçütü olmayan her ana ölçüt ve her alt ölçüt, en az bir YÖKAK program akreditasyon alt ölçütüyle eşlenmelidir.",
+                  "Her bir genel ölçütü ayrı kayıt olarak ekleyiniz. Ölçütleriniz ana ölçüt / alt ölçüt biçiminde düzenlenmişse ana ölçütü başlık olarak girip alt ölçütlerini kaydın içine ekleyebilirsiniz; bu durumda ana ölçüt tanımı isteğe bağlıdır. Alt ölçütü olmayan her ana ölçüt ve her alt ölçüt, en az bir YÖKAK Program Akreditasyonu Ölçütüyle eşlenmelidir.",
                 en:
-                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional. Every main criterion without sub-criteria, and every sub-criterion, must be mapped to at least one YÖKAK programme accreditation sub-criterion.",
+                  "Add each general criterion as a separate entry. If your criteria are organised as main criteria and sub-criteria, enter the main criterion as a heading and add its sub-criteria inside the entry; the main criterion description is then optional. Every main criterion without sub-criteria, and every sub-criterion, must be mapped to at least one YÖKAK Programme Accreditation Criterion.",
               },
               addLabel: { tr: "Genel ölçüt ekle", en: "Add general criterion" },
               itemFields: [
@@ -883,8 +883,8 @@ window.SCHEMA = (function () {
                      alt ölçüt varsa her alt ölçüt kendi eşlemesini taşır. */
                   type: "yokak-subs", id: "yokakSubs", required: true, requiredUnless: "subs", hideWhen: "subs",
                   label: {
-                    tr: "Karşıladığı YÖKAK program akreditasyon alt ölçütleri",
-                    en: "YÖKAK programme accreditation sub-criteria addressed",
+                    tr: "Karşıladığı YÖKAK Program Akreditasyonu Ölçütleri",
+                    en: "YÖKAK Programme Accreditation Criteria addressed",
                   },
                 },
                 {
@@ -899,14 +899,14 @@ window.SCHEMA = (function () {
                     { type: "textarea", id: "desc", required: true, minLength: 50, label: { tr: "Alt ölçüt tanımı", en: "Sub-criterion description" } },
                     {
                       type: "yokak-subs", id: "yokakSubs", required: true,
-                      label: { tr: "Karşıladığı YÖKAK alt ölçütleri", en: "YÖKAK sub-criteria addressed" },
+                      label: { tr: "Karşıladığı YÖKAK Program Akreditasyonu Ölçütleri", en: "YÖKAK Programme Accreditation Criteria addressed" },
                     },
                   ],
                 },
               ],
             },
             { type: "url", id: "criteria.generalUrl", label: { tr: "Genel ölçütlerin yayımlandığı adres", en: "URL where the general criteria are published" }, placeholder: { tr: "https://…", en: "https://…" } },
-            /* Yalnızca gösterim: ajans ölçütleri ↔ YÖKAK alt ölçütleri eşleme ekranı */
+            /* Yalnızca gösterim: ajans ölçütleri ↔ YÖKAK Program Akreditasyonu Ölçütleri eşleme ekranı */
             { type: "criteria-map", label: { tr: "Eşleme görünümü", en: "Mapping view" } },
           ],
         },
